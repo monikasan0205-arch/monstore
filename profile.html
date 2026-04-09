@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #fff0f5;
+  color: #444;
+}
+
+/* HEADER */
+.header {
+  padding: 20px;
+  background: #ffe4ec;
+}
+
+/* NAME + EMAIL */
+.name {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff6f91;
+}
+
+.email {
+  font-size: 14px;
+  color: #888;
+}
+
+/* EXTRA DETAILS */
+.details {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* CARD CONTAINER */
+.container {
+  padding: 20px;
+}
+
+/* HORIZONTAL CARDS */
+.card {
+  background: #ffe4ec;
+  margin-bottom: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 15px rgba(255,182,193,0.4);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* FLOAT ON HOVER */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* COUNT */
+.count {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff6f91;
+}
+
+/* BOTTOM TAB BAR */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  background: #ffe4ec;
+  border-top: 1px solid #ffd6e0;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  border-right: 1px solid #ffd6e0;
+  transition: 0.3s;
+}
+
+/* REMOVE LAST BORDER */
+.tab:last-child {
+  border-right: none;
+}
+
+/* HOVER FLOAT */
+.tab:hover {
+  background: #ffd6e0;
+  transform: translateY(-3px);
+}
+
+/* ACTIVE TAB */
+.active {
+  text-decoration: underline;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="name" id="name">User Name</div>
+  <div class="email" id="email">user@gmail.com</div>
+  <div class="details">Member since 2026</div>
+</div>
+
+<!-- CARDS -->
+<div class="container">
+
+  <div class="card" onclick="goTo('cart.html')">
+    <span>Cart</span>
+    <span class="count">0</span>
+  </div>
+
+  <div class="card">
+    <span>Orders Placed</span>
+    <span class="count">0</span>
+  </div>
+
+  <div class="card">
+    <span>Orders Shipped</span>
+    <span class="count">0</span>
+  </div>
+
+  <div class="card">
+    <span>Cash on Delivery</span>
+    <span class="count">0</span>
+  </div>
+
+  <div class="card">
+    <span>Reviews</span>
+    <span class="count">0</span>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-bar">
+  <div class="tab" onclick="goTo('index.html')">Home</div>
+  <div class="tab" onclick="goTo('search.html')">Search</div>
+  <div class="tab" onclick="goTo('cart.html')">Cart</div>
+  <div class="tab active">Profile</div>
+</div>
+
+<script>
+/* LOAD USER DATA FROM INDEX */
+let name = localStorage.getItem("name") || "User Name";
+let gmail = localStorage.getItem("gmail") || "user@gmail.com";
+
+document.getElementById("name").textContent = name;
+document.getElementById("email").textContent = gmail;
+
+/* NAVIGATION */
+function goTo(page){
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

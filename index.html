@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonStore</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #fff0f5;
+}
+
+/* DISCOUNT BAR */
+.top-bar {
+  background: #ffd6e0;
+  text-align: center;
+  padding: 8px;
+  font-weight: bold;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #ffe4ec;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 40px;
+  margin-right: 10px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  background: #ffeef3;
+  padding: 10px;
+}
+
+.tab {
+  cursor: pointer;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.tab:hover {
+  background: #ffd6e0;
+}
+
+/* PROFILE BOX */
+#profile-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+
+.profile-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(255,182,193,0.4);
+  text-align: center;
+}
+
+.profile-card input {
+  padding: 10px;
+  margin: 8px;
+  width: 80%;
+}
+
+/* MAIN */
+#main {
+  display: none;
+}
+
+/* CATEGORIES */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+  padding: 30px;
+}
+
+/* CARD */
+.card {
+  background: #ffe4ec;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(255,182,193,0.4);
+  transition: 0.3s;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* FLOAT */
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 10px;
+  padding: 10px;
+  background: #ffb6c1;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px #ff8fab;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff8fab;
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px #ff8fab;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROFILE -->
+<div id="profile-box">
+  <div class="profile-card">
+    <h2>Create Profile</h2>
+
+    <input type="text" id="name" placeholder="Name"><br>
+    <input type="email" id="gmail" placeholder="Gmail"><br>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="pass" placeholder="Password"><br>
+    <input type="password" id="cpass" placeholder="Confirm Password"><br>
+
+    <!-- PROFILE PHOTO -->
+    <input type="file" id="pfp"><br>
+
+    <button class="btn" onclick="createProfile()">Continue</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="top-bar">🎀 Up to 50% OFF on selected items!</div>
+
+<nav>
+  <div class="logo">
+    <img src="https://cdn-icons-png.flaticon.com/512/263/263142.png">
+    <h1>MonStore</h1>
+  </div>
+  <span id="user"></span>
+</nav>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab">Categories</div>
+  <div class="tab">Search</div>
+  <div class="tab">My Cart</div>
+  <div class="tab">My Profile</div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="grid">
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Groceries</h3>
+    <button class="btn">Shop Now</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Fashion</h3>
+    <button class="btn">Shop Now</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Electronics</h3>
+    <button class="btn">Shop Now</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <h3>Furniture</h3>
+    <button class="btn">Shop Now</button>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function createProfile(){
+  let name = document.getElementById("name").value;
+  let gmail = document.getElementById("gmail").value;
+  let username = document.getElementById("username").value;
+  let pass = document.getElementById("pass").value;
+  let cpass = document.getElementById("cpass").value;
+
+  if(name=="" || gmail=="" || username=="" || pass=="" || cpass==""){
+    alert("Fill all fields");
+    return;
+  }
+
+  if(pass !== cpass){
+    alert("Passwords do not match");
+    return;
+  }
+
+  localStorage.setItem("name", name);
+  localStorage.setItem("gmail", gmail);
+  localStorage.setItem("username", username);
+
+  document.getElementById("profile-box").style.display = "none";
+  document.getElementById("main").style.display = "block";
+
+  document.getElementById("user").innerText = username;
+}
+</script>
+
+</body>
+</html>
